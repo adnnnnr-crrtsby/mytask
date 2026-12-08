@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MyTask Test & Exam Study Progress">
+  <title>Exams | MyTask</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-md navbar-dark navbar-brown">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="dashboard.html">
+        <i class="bi bi-journal-check me-2"></i>MyTask
+      </a>
+      <button aria-label="Toggle menu" class="navbar-toggler" data-bs-target="#menu" data-bs-toggle="collapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="dashboard.html">Dashboard</a>
+          <a class="nav-link" href="tasks.html">Tasks</a>
+          <a class="nav-link" href="projects.html">Projects</a>
+          <a class="nav-link active" href="exams.html">Exams</a>
+          <a class="nav-link" id="logoutBtn" href="index.html"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="text-brown-dark fw-bold"><i class="bi bi-book-half me-2 text-brown"></i>Test & Exam Revision</h1>
+    <p class="text-secondary">Track your study chapters and revision readiness before exam day.</p>
+
+    <!-- Add New Exam Study Tracker Form -->
+    <div class="card p-3 shadow-sm mb-4">
+      <h2 class="h6 fw-bold text-brown mb-3"><i class="bi bi-plus-circle me-1"></i>Add Test / Exam Subject</h2>
+      <form id="addExamForm" class="row g-2">
+        <div class="col-6 col-md-2">
+          <input type="text" class="form-control" id="examCourse" placeholder="Course (e.g. IMS566)" required>
+        </div>
+        <div class="col-12 col-md-3">
+          <input type="text" class="form-control" id="examTitle" placeholder="Exam / Test (e.g. Final Exam)" required>
+        </div>
+        <div class="col-6 col-md-2">
+          <input type="text" class="form-control" id="examDate" placeholder="Date (e.g. 05 Feb 2027)" required>
+        </div>
+        <div class="col-6 col-md-2">
+          <input type="number" class="form-control" id="examStudied" placeholder="Chapters done" min="0" required>
+        </div>
+        <div class="col-6 col-md-2">
+          <input type="number" class="form-control" id="examTotal" placeholder="Total chapters" min="1" required>
+        </div>
+        <div class="col-6 col-md-1">
+          <button type="submit" class="btn btn-brown w-100">Add</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Exam Study Table -->
+    <div class="card p-3 shadow-sm">
+      <label class="form-label fw-semibold" for="search"><i class="bi bi-search me-1"></i>Search exams & tests</label>
+      <input class="form-control mb-3" id="search" placeholder="Search by course, exam title or date...">
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Course</th>
+              <th scope="col">Test / Exam</th>
+              <th scope="col">Exam Date</th>
+              <th scope="col" style="min-width: 220px;">Study Progress (Chapters)</th>
+              <th scope="col" class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="examsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Edit / Delete Exam Modal -->
+  <div class="modal fade" id="editExamModal" tabindex="-1" aria-labelledby="editExamModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: #FFFDF9; border-radius: 1rem;">
+        <div class="modal-header border-bottom-0">
+          <h5 class="modal-title text-brown-dark fw-bold" id="editExamModalLabel">
+            <i class="bi bi-pencil-square me-2 text-brown"></i>Edit Exam Study Progress
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="editExamForm">
+          <div class="modal-body">
+            <input type="hidden" id="editExamIndex">
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="editExamCourse">Course</label>
+              <input type="text" class="form-control" id="editExamCourse" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="editExamTitle">Test / Exam Title</label>
+              <input type="text" class="form-control" id="editExamTitle" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold" for="editExamDate">Exam Date</label>
+              <input type="text" class="form-control" id="editExamDate" required>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label fw-semibold" for="editExamStudied">Chapters Studied</label>
+                <input type="number" class="form-control" id="editExamStudied" min="0" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold" for="editExamTotal">Total Chapters</label>
+                <input type="number" class="form-control" id="editExamTotal" min="1" required>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-top-0 d-flex justify-content-between">
+            <button type="button" class="btn btn-outline-danger" id="deleteExamBtn">
+              <i class="bi bi-trash me-1"></i>Delete
+            </button>
+            <div>
+              <button type="button" class="btn btn-secondary me-1" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-brown">Save Changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-secondary py-4 mt-auto">© 2026 MyTask</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
